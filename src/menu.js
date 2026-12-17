@@ -8,7 +8,7 @@ export const PREP_TIME = {
   Раф: 5000,
 };
 
-const makeOrder = (delay, shouldResolve) => {
+export const makeOrder = (delay, shouldResolve) => {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       if (shouldResolve) {
