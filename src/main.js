@@ -26,7 +26,17 @@ form.addEventListener('submit', event => {
   const row = addOrderRow(drink);
 
   makeOrder(PREP_TIME[drink], state === 'fulfilled')
-    .then(() => {})
-    .catch(() => {})
-    .finally(() => {});
+    .then(delay => {
+      row.classList.add('row-ok');
+      row.textContent = `✅ ${drink} · готове · ${delay} ms`;
+    })
+    .catch(delay => {
+      row.classList.add('row-err');
+      row.textContent = `❌ ${drink} · скасовано · ${delay} ms`;
+    })
+    .finally(() => {
+      row.classList.remove('row-pending');
+      const date = new Date().toLocaleTimeString('uk-UA');
+      row.textContent += ` · ${date}`;
+    });
 });
