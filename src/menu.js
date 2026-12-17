@@ -7,3 +7,15 @@ export const PREP_TIME = {
   'Флет-вайт': 4000,
   Раф: 5000,
 };
+
+const makeOrder = (delay, shouldResolve) => {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (shouldResolve) {
+        resolve(delay);
+      } else {
+        reject(delay);
+      }
+    }, delay);
+  });
+};
